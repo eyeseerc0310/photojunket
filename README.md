@@ -33,7 +33,7 @@ Press `?` in the app to see the keyboard shortcuts.
 npm install
 npm run dev
 ```
-`npm run build` writes the site to `dist/`. Every push to `main` is deployed to GitHub Pages by `.github/workflows/deploy.yml`.
+`npm run build` writes the site to `dist/`. Every push to `main` is built and published to the `gh-pages` branch (served by GitHub Pages) by `.github/workflows/deploy.yml`.
 
 ## Credits
 - LibRaw (LGPL 2.1 / CDDL), via LibRaw-Wasm (ISC)
