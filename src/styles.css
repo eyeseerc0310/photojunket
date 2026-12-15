@@ -423,7 +423,9 @@ select.text-input { appearance: none; -webkit-appearance: none; padding-right: 2
 .wheel canvas { width: 100%; height: 100%; border-radius: 50%; display: block; }
 .wheel .puck { position: absolute; width: 14px; height: 14px; margin: -7px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); pointer-events: none; }
 .wheel-cell .slider { width: 100%; }
-.looks-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; }
+.looks-strip { display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding: 4px 4px 8px; margin: 0 -4px; scrollbar-width: thin; }
+.looks-strip .look { flex: 0 0 84px; scroll-snap-align: start; }
+.looks-strip .look span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .look { border: 0; background: transparent; padding: 0; display: grid; gap: 5px; text-align: center; font-size: 11.5px; color: var(--text-2); }
 .look .lk-img { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: var(--fill); transition: transform var(--t-fast) var(--spring); }
 .look .lk-img canvas, .look .lk-img img { width: 100%; height: 100%; object-fit: cover; display: block; }

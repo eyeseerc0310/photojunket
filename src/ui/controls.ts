@@ -220,10 +220,10 @@ export function popover(anchor: Element | { x: number; y: number }, content: HTM
   x = clamp(x, 8, innerWidth - p.width - 8);
   el.style.left = x + 'px'; el.style.top = y + 'px';
   const onDown = (e: PointerEvent) => { if (!el.contains(e.target as Node) && !(('contains' in anchor) && (anchor as Element).contains(e.target as Node))) close(); };
-  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
-  setTimeout(() => { addEventListener('pointerdown', onDown, true); addEventListener('keydown', onKey); });
+  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); } };
+  setTimeout(() => { addEventListener('pointerdown', onDown, true); addEventListener('keydown', onKey, true); });
   const close = () => {
-    removeEventListener('pointerdown', onDown, true); removeEventListener('keydown', onKey);
+    removeEventListener('pointerdown', onDown, true); removeEventListener('keydown', onKey, true);
     el.remove(); if (openPop?.el === el) openPop = null; opts.onClose?.();
   };
   openPop = { el, close };
